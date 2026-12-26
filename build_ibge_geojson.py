@@ -4,6 +4,7 @@ Coleta polígonos do IBGE e gera GeoJSONs enriquecidos prontos para CDN.
 
 Output:
   dist/estados.geojson
+  dist/estados-detalhado.geojson
   dist/municipios/{UF}.geojson
   dist/municipios/all.geojson
   dist/municipios-index.json
@@ -55,16 +56,16 @@ def pad7(code):
     return str(code).zfill(7)
 
 
-def build_estados():
-    out_path = DIST / "estados.geojson"
+def build_estados(nome_arquivo="estados.geojson", qualidade="minima"):
+    out_path = DIST / nome_arquivo
     if out_path.exists():
-        print("estados.geojson já existe, pulando (use --force para reprocessar)")
+        print(f"{nome_arquivo} já existe, pulando")
         return
 
-    print("Coletando estados...")
+    print(f"Coletando {nome_arquivo}...")
     malhas = fetch(
         "https://servicodados.ibge.gov.br/api/v4/malhas/paises/BR"
-        "?formato=application/vnd.geo+json&qualidade=minima&intrarregiao=UF"
+        f"?formato=application/vnd.geo+json&qualidade={qualidade}&intrarregiao=UF"
     )
     time.sleep(THROTTLE)
 
@@ -168,6 +169,7 @@ def main():
     (DIST / "municipios").mkdir(exist_ok=True)
 
     build_estados()
+    build_estados("estados-detalhado.geojson", qualidade="intermediaria")
 
     print("Coletando municípios por UF (paralelo)...")
     with ThreadPoolExecutor(max_workers=6) as executor:
