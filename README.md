@@ -10,7 +10,7 @@ Diferente de outros datasets similares, cada feature já vem com as propriedades
 
 | Arquivo | Descrição |
 |---|---|
-| `dist/estados.geojson` | Polígonos dos 27 estados + DF com metadados |
+| `dist/estados.geojson` | Polígonos dos 26 estados + DF com metadados |
 | `dist/municipios/{UF}.geojson` | Polígonos dos municípios por estado |
 | `dist/municipios/all.geojson` | Todos os municípios em um único FeatureCollection |
 | `dist/municipios-index.json` | Lookup `{ "cd_geocmu": índice }` para join em O(1) |
@@ -36,10 +36,10 @@ Diferente de outros datasets similares, cada feature já vem com as propriedades
 ## CDN (jsDelivr)
 
 ```
-https://cdn.jsdelivr.net/gh/henriquemalvar/br-geojson@main/dist/estados.geojson
-https://cdn.jsdelivr.net/gh/henriquemalvar/br-geojson@main/dist/municipios/{UF}.geojson
-https://cdn.jsdelivr.net/gh/henriquemalvar/br-geojson@main/dist/municipios/all.geojson
-https://cdn.jsdelivr.net/gh/henriquemalvar/br-geojson@main/dist/municipios-index.json
+https://cdn.jsdelivr.net/gh/henriquemalvar/br-geojson@1.0.0/dist/estados.geojson
+https://cdn.jsdelivr.net/gh/henriquemalvar/br-geojson@1.0.0/dist/municipios/{UF}.geojson
+https://cdn.jsdelivr.net/gh/henriquemalvar/br-geojson@1.0.0/dist/municipios/all.geojson
+https://cdn.jsdelivr.net/gh/henriquemalvar/br-geojson@1.0.0/dist/municipios-index.json
 ```
 
 ## Regenerar os dados
