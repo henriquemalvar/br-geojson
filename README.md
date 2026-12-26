@@ -56,6 +56,14 @@ python3 build_ibge_geojson.py --force
 
 [IBGE — Malhas Territoriais](https://servicodados.ibge.gov.br/api/docs/malhas) e [IBGE — Localidades](https://servicodados.ibge.gov.br/api/docs/localidades)
 
+## Aviso
+
+Este projeto fornece apenas limites geográficos, a partir de dados públicos. Não contém dados eleitorais, como votos, pesquisas ou resultados.
+
+É um projeto independente, sem vínculo com o IBGE, o TSE, partidos ou candidatos. O uso por terceiros não significa participação, apoio ou concordância do autor, que não revisa nem responde pelos conteúdos criados com estes dados.
+
+Para resultados oficiais de eleições, consulte o [TSE](https://www.tse.jus.br).
+
 ## Licença
 
 Creative Commons [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) — Domínio Público. Faça o que quiser.
