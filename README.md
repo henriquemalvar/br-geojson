@@ -1,33 +1,37 @@
+English | [Português](README.pt-BR.md)
+
 # br-geojson
 
-GeoJSON pré-compilados dos estados e municípios brasileiros, enriquecidos com metadados do IBGE e prontos para uso via CDN.
+Pre-built GeoJSON files of Brazilian states and municipalities (*municípios*, Brazil's local administrative divisions), enriched with metadata from IBGE (Brazil's national geography and statistics institute) and ready to use via CDN.
 
-## Diferencial
+## What makes it different
 
-Diferente de outros datasets similares, cada feature já vem com nome, UF, código do IBGE e `hc-key`, prontos para uso — sem necessidade de joins em runtime.
+Unlike similar datasets, each feature already includes the name, UF (federative unit, meaning a Brazilian state or the Federal District), IBGE code, and `hc-key`, ready to use with no runtime joins needed.
 
-## Arquivos
+## Files
 
-| Arquivo | Descrição |
+| File | Description |
 |---|---|
-| `dist/estados.geojson` | Polígonos dos 26 estados + DF com metadados |
-| `dist/estados-detalhado.geojson` | Mesmos estados e campos, com contorno mais fiel e ilhas como Fernando de Noronha |
-| `dist/municipios/{UF}.geojson` | Polígonos dos municípios por estado, com a sigla em maiúsculas, como `SP.geojson` |
-| `dist/municipios/all.geojson` | Todos os municípios em um único FeatureCollection |
-| `dist/municipios-index.json` | Lookup `{ "cd_geocmu": índice }` para join em O(1) |
+| `dist/estados.geojson` | Polygons for all 26 states + the Federal District (DF), with metadata |
+| `dist/estados-detalhado.geojson` | Same states and fields, with more faithful outlines and islands such as Fernando de Noronha |
+| `dist/municipios/{UF}.geojson` | Municipality polygons by state, using the uppercase state abbreviation, such as `SP.geojson` |
+| `dist/municipios/all.geojson` | All municipalities in a single FeatureCollection |
+| `dist/municipios-index.json` | Lookup `{ "cd_geocmu": index }` for O(1) joins |
 
-### Propriedades das features
+### Feature properties
 
-**Estados:**
-| Propriedade | Exemplo |
+**States:**
+
+| Property | Example |
 |---|---|
 | `nome` | `"São Paulo"` |
 | `sigla` | `"SP"` |
 | `cd_geocuf` | `"35"` |
 | `hc-key` | `"br-sp"` |
 
-**Municípios:**
-| Propriedade | Exemplo |
+**Municipalities:**
+
+| Property | Example |
 |---|---|
 | `nome` | `"Campinas"` |
 | `uf` | `"SP"` |
@@ -43,78 +47,95 @@ https://cdn.jsdelivr.net/gh/henriquemalvar/br-geojson@1.0.0/dist/municipios/all.
 https://cdn.jsdelivr.net/gh/henriquemalvar/br-geojson@1.0.0/dist/municipios-index.json
 ```
 
-O `estados-detalhado.geojson` não faz parte da versão 1.0.0. Ele estará na CDN a partir da próxima versão. Até lá, baixe o [arquivo do repositório](dist/estados-detalhado.geojson).
+`estados-detalhado.geojson` is not part of version 1.0.0. It will be available on the CDN starting with the next release. Until then, download the [file from the repository](dist/estados-detalhado.geojson).
 
-## Precisão
+## Accuracy
 
-Os contornos são simplificados. Servem para mapas temáticos e visualização, não para medir área, definir divisa nem decidir em qual lado do limite um ponto está.
+The boundaries are simplified. They are meant for thematic maps and data visualization, not for measuring area, defining borders, or determining which side of a boundary a point falls on.
 
 | | `estados.geojson` | `estados-detalhado.geojson` |
 |---|---:|---:|
-| Fonte | API de malhas do IBGE, v4 | API de malhas do IBGE, v4 |
-| Qualidade pedida ao IBGE | `minima` | `intermediaria` |
-| Data | publicado em 25/03/2026 | coletado em 26/12/2026 |
-| Tamanho | 102 KB, 32 KB com gzip | 288 KB, 92 KB com gzip |
-| Desvio mediano do contorno | 0,57 km | 0,13 km |
-| Desvio de 95% do contorno | até 2,4 km | até 0,8 km |
-| Maior desvio | 16,3 km, no MA | 11,0 km, no RS |
-| Área divergente | 1,1% | 0,35% |
+| Source | IBGE Territorial Meshes API, v4 | IBGE Territorial Meshes API, v4 |
+| Quality requested from IBGE | `minima` | `intermediaria` |
+| Date | published 2026-03-25 | fetched 2026-12-26 |
+| Size | 102 KB, 32 KB gzipped | 288 KB, 92 KB gzipped |
+| Median boundary deviation | 0.57 km | 0.13 km |
+| Deviation for 95% of the boundary | up to 2.4 km | up to 0.8 km |
+| Maximum deviation | 16.3 km, in Maranhão (MA) | 11.0 km, in Rio Grande do Sul (RS) |
+| Divergent area | 1.1% | 0.35% |
 
-A referência é a qualidade `maxima` da mesma API, coletada em 26/12/2026. Ela também é uma representação do IBGE, então os números mostram a perda em relação a ela, não o erro no terreno. A API v4 não informa o ano da malha.
+The reference is the `maxima` quality from the same API, fetched on 2026-12-26. It is also an IBGE representation, so these numbers measure loss relative to that reference, not real-world ground error. The v4 API does not report the year of the mesh.
 
-O desvio foi medido em pontos com no máximo 250 m entre si, nos dois sentidos, no maior polígono de cada UF, em projeção equivalente centrada na própria UF. As linhas de desvio mediano, de 95% e de área trazem a mediana das 27 UFs. Área divergente é a que pertence a só um dos dois contornos, dividida pela área de referência.
+Deviation was measured along points spaced at most 250 m apart, in both directions, on the largest polygon of each UF, using an equal-area projection centered on that UF. The median deviation, 95% deviation, and divergent area rows report the median across all 27 UFs. Divergent area is the area belonging to only one of the two outlines, divided by the reference area.
 
-### Quando usar cada arquivo
+### When to use each file
 
-- **`estados.geojson`**: mapa do Brasil inteiro, miniaturas e páginas em que o tamanho pesa.
-- **`estados-detalhado.geojson`**: zoom em um estado ou região, impressão e telas grandes.
-- **Malha completa do IBGE**: cálculo de área, divisas e localização de pontos perto do limite.
+- **`estados.geojson`**: full-country maps of Brazil, thumbnails, and pages where file size matters.
+- **`estados-detalhado.geojson`**: zoomed-in views of a state or region, print, and large screens.
+- **Full IBGE mesh**: area calculations, border definitions, and locating points near boundaries.
 
-O arquivo detalhado inclui Fernando de Noronha, ausente no `estados.geojson`. Isso amplia o enquadramento automático do Brasil para leste e o de Pernambuco para leste e norte. Trindade e várias ilhas pequenas não aparecem em nenhum dos dois.
+The detailed file includes Fernando de Noronha, which is missing from `estados.geojson`. This extends the auto-fit bounding box for Brazil to the east and for Pernambuco to the east and north. Trindade and several small islands do not appear in either file.
 
-Os campos são os mesmos nos dois arquivos, mas a ordem dos estados é diferente. Para trocar um pelo outro, associe os dados por `cd_geocuf`, `sigla` ou `hc-key`, nunca pela posição.
+Both files share the same fields, but the states appear in a different order. To swap one for the other, match your data by `cd_geocuf`, `sigla`, or `hc-key`, never by position.
 
-Os arquivos de municípios usam a qualidade `minima`. Cerca de metade deles tem mais de 6,5% de área divergente da referência, e a diferença cresce nos municípios pequenos.
+The municipality files use `minima` quality. About half of them have more than 6.5% divergent area compared to the reference, and the difference grows larger for small municipalities.
 
-## Regenerar os dados
+## Regenerating the data
 
-Requer Python 3.8+, sem dependências externas.
+Requires Python 3.8+, with no external dependencies.
 
 ```bash
 python3 build_ibge_geojson.py
-# Para forçar reprocessamento:
+# To force reprocessing:
 python3 build_ibge_geojson.py --force
 ```
 
-O `--force` regrava apenas os municípios. Para coletar os estados de novo, apague antes o arquivo correspondente em `dist/`.
+`--force` only rewrites the municipality files. To fetch the states again, delete the corresponding file in `dist/` first.
 
-## Fonte dos dados
+## Data sources
 
-[IBGE — Malhas Territoriais](https://servicodados.ibge.gov.br/api/docs/malhas) e [IBGE — Localidades](https://servicodados.ibge.gov.br/api/docs/localidades)
+[IBGE: Malhas Territoriais (Territorial Meshes)](https://servicodados.ibge.gov.br/api/docs/malhas) and [IBGE: Localidades (Localities)](https://servicodados.ibge.gov.br/api/docs/localidades)
 
-## Aviso
+## Disclaimer
 
-Este projeto fornece apenas limites geográficos, a partir de dados públicos. Não contém dados eleitorais, como votos, pesquisas ou resultados.
+This project provides geographic boundaries only, built from public data. It does not include electoral data such as votes, polls, or results.
 
-É um projeto independente, sem vínculo com o IBGE, o TSE, partidos ou candidatos. O uso por terceiros não significa participação, apoio ou concordância do autor, que não revisa nem responde pelos conteúdos criados com estes dados.
+It is an independent project with no affiliation with IBGE, TSE (Brazil's Superior Electoral Court), political parties, or candidates. Use by third parties does not imply involvement, endorsement, or agreement by the author, who does not review or take responsibility for content created with this data.
 
-Para resultados oficiais de eleições, consulte o [TSE](https://www.tse.jus.br).
+For official election results, see [TSE](https://www.tse.jus.br).
 
-## Licença
+## License
 
-Creative Commons [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) — Domínio Público. Faça o que quiser.
+The project has two parts, under different licenses:
 
-Os dados são de fonte pública do IBGE, sem restrições de uso.
+| Part | License | Credit |
+|---|---|---|
+| Data in `dist/` | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), full text in [LICENSE](LICENSE) | Required, to IBGE |
+| The project's own code and documentation | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), full text in [LICENSE-CODE](LICENSE-CODE) | Optional |
 
-## Crédito
+IBGE makes its Municipal Digital Mesh (*Malha Municipal Digital*) and everything derived from it available under a license compatible with CC BY 4.0, according to its [2025 methodological notes](https://biblioteca.ibge.gov.br/visualizacao/livros/liv102268.pdf) (in Portuguese), page 11 of the PDF. You may use, adapt, and sell the data, as long as you give credit and indicate the modifications. IBGE accepts no liability for how the data is used, as stated on pages 10 and 11 of the same document.
 
-Usou no seu projeto? O crédito é opcional, mas ajuda:
+Version 1.0.0 was published with CC0 stated for everything. That was wrong for the data: credit to IBGE is also required if you use that version.
 
-> Mapa: [br-geojson](https://github.com/henriquemalvar/br-geojson), por Henrique Malvar
+## Attribution
 
-A CC0 não exige atribuição. É só um pedido, não uma condição da licença.
+**Required.** When publishing or sharing the maps, copy this line:
 
-## Projetos relacionados
+> Data: [IBGE](https://www.ibge.gov.br), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Simplified boundaries, with fields adapted by [br-geojson](https://github.com/henriquemalvar/br-geojson).
+
+What changed from the original IBGE mesh:
+
+- the boundaries are the simplified versions served by IBGE's own API, in `minima` and `intermediaria` quality;
+- the fields were replaced with name, UF, IBGE code, and `hc-key`;
+- the municipalities were grouped into one file per UF and one nationwide file.
+
+If you make further modifications, indicate them too.
+
+**Optional.** If you would like to credit the project's author, it is much appreciated:
+
+> Map: [br-geojson](https://github.com/henriquemalvar/br-geojson), by Henrique Malvar
+
+## Related projects
 
 - [tbrugz/geodata-br](https://github.com/tbrugz/geodata-br)
 - [datasets/geo-countries](https://github.com/datasets/geo-countries)
