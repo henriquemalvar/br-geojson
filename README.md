@@ -41,13 +41,14 @@ Unlike similar datasets, each feature already includes the name, UF (federative 
 ## CDN (jsDelivr)
 
 ```
-https://cdn.jsdelivr.net/gh/henriquemalvar/br-geojson@1.0.0/dist/estados.geojson
-https://cdn.jsdelivr.net/gh/henriquemalvar/br-geojson@1.0.0/dist/municipios/{UF}.geojson
-https://cdn.jsdelivr.net/gh/henriquemalvar/br-geojson@1.0.0/dist/municipios/all.geojson
-https://cdn.jsdelivr.net/gh/henriquemalvar/br-geojson@1.0.0/dist/municipios-index.json
+https://cdn.jsdelivr.net/gh/henriquemalvar/br-geojson@1.1.0/dist/estados.geojson
+https://cdn.jsdelivr.net/gh/henriquemalvar/br-geojson@1.1.0/dist/estados-detalhado.geojson
+https://cdn.jsdelivr.net/gh/henriquemalvar/br-geojson@1.1.0/dist/municipios/{UF}.geojson
+https://cdn.jsdelivr.net/gh/henriquemalvar/br-geojson@1.1.0/dist/municipios/all.geojson
+https://cdn.jsdelivr.net/gh/henriquemalvar/br-geojson@1.1.0/dist/municipios-index.json
 ```
 
-`estados-detalhado.geojson` is not part of version 1.0.0. It will be available on the CDN starting with the next release. Until then, download the [file from the repository](dist/estados-detalhado.geojson).
+`estados-detalhado.geojson` is available from version 1.1.0 onward. The other files are identical to those in 1.0.0.
 
 ## Accuracy
 
